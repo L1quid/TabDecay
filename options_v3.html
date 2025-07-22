@@ -1,0 +1,116 @@
+<html>
+  <head>
+    <title>Tab Decay Settings</title>
+    <link rel="stylesheet" type="text/css" href="chrome-bootstrap.css" />
+    <script src="options_v3.js"></script>
+    <style>
+      .status {
+        padding: 8px 12px;
+        border-radius: 4px;
+        margin-left: 10px;
+        font-weight: bold;
+      }
+      .status.success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+      .status.error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+      .form-group {
+        margin-bottom: 1em;
+      }
+      input[type="text"], select {
+        padding: 4px 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      button {
+        padding: 8px 16px;
+        margin-right: 8px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      button#dt_save_settings {
+        background-color: #007bff;
+        color: white;
+      }
+      button#dt_reset_settings {
+        background-color: #6c757d;
+        color: white;
+      }
+      button:hover {
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+  <body style="padding: 1em; max-width: 800px;">
+    <div class="content">
+      <h1>Tab Decay Settings</h1>
+
+      <div class="form-group">
+        <input type="checkbox" name="dt_enabled" id="dt_enabled">
+        <label for="dt_enabled">Enable Tab Decay</label>
+      </div>
+
+      <h3>Bookmarking</h3>
+      <section>
+        <div class="form-group">
+          <label>
+            Bookmark and close tabs unused for
+            <input name="dt_decay_value" id="dt_decay_value" size="5" type="text" value="2">
+            <select name="dt_decay_interval" id="dt_decay_interval">
+              <option value="1">Seconds</option>
+              <option value="60">Minutes</option>
+              <option value="3600">Hours</option>
+              <option value="86400" selected>Days</option>
+              <option value="604800">Weeks</option>
+            </select>
+          </label>
+          <br />
+          <small>Tab Decay will save your bookmarks in dated folders inside <strong>Other Bookmarks → Decayed Tabs</strong>.</small>
+        </div>
+      </section>
+
+      <h3>Archival</h3>
+      <section>
+        <p><em>Note: Archive functionality has been disabled as the original web service is no longer available. This extension now focuses on the core bookmarking functionality.</em></p>
+        <div class="checkbox" style="display: none;">
+          <input type="checkbox" name="dt_archive_enabled" id="dt_archive_enabled">
+          <label for="dt_archive_enabled">Archive pages using Tab Decay web service</label>
+        </div>
+      </section>
+
+      <h3>Encryption</h3>
+      <section>
+        <p><em>Note: Encryption functionality has been disabled as it was tied to the archival web service.</em></p>
+        <div class="checkbox" style="display: none;">
+          <input type="checkbox" name="dt_archive_encryption_enabled" id="dt_archive_encryption_enabled">
+          <label for="dt_archive_encryption_enabled">Encrypt archived tabs</label>
+        </div>
+      </section>
+
+      <div class="form-group">
+        <button id="dt_save_settings">Save Settings</button>
+        <button id="dt_reset_settings">Reset to Defaults</button>
+        <span id="dt_save_status"></span>
+      </div>
+
+      <hr>
+      <h3>How It Works</h3>
+      <p>Tab Decay monitors your browser tabs and automatically bookmarks and closes tabs that haven't been used for the specified time period. This helps keep your browser clean while preserving access to your content through bookmarks.</p>
+
+      <h4>Features:</h4>
+      <ul>
+        <li><strong>Automatic Tab Management:</strong> Closes unused tabs after your specified time period</li>
+        <li><strong>Smart Bookmarking:</strong> Creates dated bookmark folders for easy organization</li>
+        <li><strong>Preserves Important Tabs:</strong> Never closes pinned tabs or browser system pages</li>
+        <li><strong>Cross-Browser Compatible:</strong> Works with Chrome, Firefox, Edge, and other modern browsers</li>
+      </ul>
+    </div>
+  </body>
+</html>

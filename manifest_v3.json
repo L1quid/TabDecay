@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Decay",
+  "description": "Automatically bookmarks and closes unused tabs.",
+  "version": "2.0.0",
+  "permissions": [
+    "storage",
+    "tabs",
+    "bookmarks",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/",
+    "https://*/"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tab Decay",
+    "default_icon": {
+      "16": "icon19.png",
+      "32": "icon38.png",
+      "48": "icon38.png",
+      "128": "icon38.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icon19.png",
+    "32": "icon38.png",
+    "48": "icon38.png",
+    "128": "icon38.png"
+  }
+}
