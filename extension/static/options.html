@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>TabDecay settings</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="options.js"></script>
+  </head>
+  <body class="wide">
+    <main>
+      <h1>TabDecay settings</h1>
+      <p id="message" role="status" hidden></p>
+      <section>
+        <h2>Time limit</h2>
+        <form id="limit-form" class="row">
+          <label for="amount">Close tabs unused for</label>
+          <input type="number" id="amount" min="1" step="1" required style="width: 90px" />
+          <select id="unit" aria-label="Unit">
+            <option value="60000">minutes</option>
+            <option value="3600000">hours</option>
+            <option value="86400000">days</option>
+            <option value="604800000">weeks</option>
+          </select>
+          <button class="main">Save</button>
+        </form>
+        <p class="quiet small" style="margin-top: 12px">
+          Each tab is bookmarked in Decayed Tabs before it closes. Pinned tabs, grouped tabs and tabs
+          playing sound stay open. If you're away for more than a day, the clock pauses.
+        </p>
+      </section>
+
+      <section id="sync-off">
+        <h2>Encrypted sync</h2>
+        <p>
+          See your closed tabs and use the same time limit on all your computers. Titles and addresses are
+          encrypted before they leave this browser, so the sync server can't read them. It can see your IP
+          address, when you sync, and how many records you have.
+        </p>
+        <form id="sync-form">
+          <label class="field">Sync server <input id="server" required placeholder="https://sync.example.com" autocomplete="off" spellcheck="false" /></label>
+          <div class="row" role="radiogroup" aria-label="Sync code" style="margin-bottom: 12px">
+            <label class="row"><input type="radio" name="mode" value="new" checked /> First computer</label>
+            <label class="row"><input type="radio" name="mode" value="join" /> I have a sync code</label>
+          </div>
+          <label class="field" id="code-field" hidden>Sync code <input id="code" autocomplete="off" spellcheck="false" /></label>
+          <label class="field" id="invite-field">Invite code, if the server needs one <input id="invite" autocomplete="off" spellcheck="false" /></label>
+          <button class="main" id="sync-start">Turn on sync</button>
+        </form>
+      </section>
+
+      <section id="sync-on" hidden>
+        <h2>Encrypted sync is on</h2>
+        <p id="sync-status"></p>
+        <p>
+          Enter this sync code on your other computers. Anyone who has it can read your closed tabs, and
+          nobody can recover it for you, so keep a copy somewhere safe.
+        </p>
+        <code class="code" id="shown-code" hidden></code>
+        <div class="row" style="margin-bottom: 12px">
+          <button id="show-code">Show sync code</button>
+          <button id="copy-code">Copy sync code</button>
+          <button id="sync-now">Sync now</button>
+        </div>
+        <div class="row">
+          <button id="stop">Turn off on this computer</button>
+          <button id="stop-delete">Turn off and delete the server's copy</button>
+        </div>
+        <div id="confirm" hidden style="margin-top: 12px">
+          <p>This deletes the server's copy and stops sync on all your computers. The lists already on them stay.</p>
+          <div class="row"><button id="confirm-delete" class="main">Delete the server's copy</button><button id="cancel-delete">Cancel</button></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

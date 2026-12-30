@@ -1,0 +1,27 @@
+{
+  "name": "tabdecay",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "extension",
+    "server"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node extension/build.mjs && node server/build.mjs",
+    "typecheck": "tsc -p .",
+    "test": "node --test \"shared/test/*.test.ts\" \"extension/test/*.test.ts\" \"server/test/*.test.ts\"",
+    "e2e": "node extension/build.mjs --e2e && node --test \"e2e/*.test.ts\"",
+    "server": "node server/src/main.ts"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.63.0",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Closed tabs - TabDecay</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="history.js"></script>
+  </head>
+  <body class="wide">
+    <main>
+      <h1>Closed tabs</h1>
+      <p class="quiet">Grouped by the day you last used them. Deleting a tab here keeps its bookmark.</p>
+      <input type="search" class="search" id="search" placeholder="Search titles and addresses" aria-label="Search titles and addresses" />
+      <p id="message" class="error" role="status" hidden></p>
+      <div id="list"></div>
+      <p class="quiet" id="empty" style="margin-top: 24px" hidden></p>
+    </main>
+  </body>
+</html>
