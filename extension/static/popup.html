@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>TabDecay</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body class="popup">
+    <div class="row spread">
+      <h1>TabDecay</h1>
+      <label class="row"><input type="checkbox" id="enabled" /> On</label>
+    </div>
+    <p class="quiet small" id="summary"></p>
+    <div class="actions">
+      <button id="save">Bookmark page</button>
+      <button id="undo" disabled>Undo last close</button>
+    </div>
+    <p id="message" class="small" role="status" hidden></p>
+    <h2>Recently closed</h2>
+    <ul id="recent"></ul>
+    <p class="quiet small" id="empty" hidden>Tabs that TabDecay closes will be listed here.</p>
+    <div class="row spread small" style="margin-top: 10px">
+      <a href="history.html" target="_blank">All closed tabs</a>
+      <a href="options.html" target="_blank">Settings and sync</a>
+    </div>
+  </body>
+</html>
