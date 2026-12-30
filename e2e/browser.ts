@@ -52,6 +52,8 @@ export class Browser {
     const context = await chromium.launchPersistentContext(profile, {
       channel: "chromium",
       headless: true,
+      // Playwright would otherwise resize every tab to 1280x720, which can crash Chromium 153 on an unloaded tab.
+      viewport: null,
       args: [`--disable-extensions-except=${EXTENSION}`, `--load-extension=${EXTENSION}`, ...args],
     });
     const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent("serviceworker"));
